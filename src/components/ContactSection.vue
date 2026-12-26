@@ -31,6 +31,7 @@ function nextSlide() {
 }
 
 function startSlideshow() {
+  if (slideInterval) clearInterval(slideInterval)
   slideInterval = setInterval(nextSlide, 5000)
 }
 
@@ -77,7 +78,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section id="contact" class="section">
+  <section id="contact" class="section contact-section">
     <div class="container">
       <SectionHeading
         :eyebrow="t('contact.eyebrow')"
@@ -86,8 +87,8 @@ onUnmounted(() => {
       />
 
       <div class="two-col">
-        <div class="card">
-          <div v-if="sent" class="alert alert--success">{{ t('contact.sent') }}</div>
+        <div class="card contact-card">
+          <div v-if="sent" class="alert alert--success mb">{{ t('contact.sent') }}</div>
 
           <form class="form" novalidate @submit.prevent="submit">
             <div class="form-grid">
@@ -154,24 +155,27 @@ onUnmounted(() => {
 .contact-slideshow {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 5 / 4;
+  max-height: 460px;
   overflow: hidden;
-  border-radius: 12px;
-  margin-bottom: 1rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
 }
 
 .contact-slideshow__slide {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 1s ease-in-out;
+  transform: scale(1.03);
+  transition: opacity 0.9s ease, transform 5s ease;
 }
 
 .contact-slideshow__slide--active {
   opacity: 1;
+  transform: scale(1);
 }
 </style>

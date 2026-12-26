@@ -6,6 +6,8 @@ const DEFAULT_LOCALE = 'fr'
 
 const LOCALE_TAGS = { fr: 'fr-FR', en: 'en-GB', ht: 'ht-HT' }
 
+/* Le français est la langue principale : on ne suit pas la langue du navigateur.
+   Seul un choix explicite mémorisé dans localStorage peut la remplacer. */
 function detectLocale() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
@@ -13,8 +15,7 @@ function detectLocale() {
   } catch {
     /* stockage indisponible */
   }
-  const browser = typeof navigator !== 'undefined' ? navigator.language?.slice(0, 2) : null
-  return browser && messages[browser] ? browser : DEFAULT_LOCALE
+  return DEFAULT_LOCALE
 }
 
 export const locale = ref(detectLocale())

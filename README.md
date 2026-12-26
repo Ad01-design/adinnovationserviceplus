@@ -76,8 +76,10 @@ Mobile: the header collapses into a slide-in side drawer (hamburger → overlay 
 ## 4. Languages
 
 The navbar has a **🌐 FR / EN / HT** switcher (French, English, **Kreyòl Ayisyen** — Haitian Creole).
-It translates the whole interface (nav, home, forms, footer, admin) and remembers the choice in
-`localStorage`. Dates are formatted in the selected language too.
+**French is the primary/default language**: first-time visitors always see French regardless of
+their browser language, and switching to English or Kreyòl is remembered in `localStorage`.
+It translates the whole interface (nav, home, forms, footer, admin). Dates are formatted in the
+selected language too.
 
 Translations live in three files:
 

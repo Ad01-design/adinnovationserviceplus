@@ -81,8 +81,13 @@ onBeforeUnmount(() => {
         <img class="brand-logo" :src="logoUrl" :alt="settings.brand_name" width="342" height="100" />
       </RouterLink>
 
-      <nav class="site-nav">
-        <RouterLink v-for="link in links" :key="link.name" :to="{ name: link.name, hash: link.hash }">
+      <nav class="site-nav" aria-label="Navigation principale">
+        <RouterLink
+          v-for="link in links"
+          :key="`${link.name}-${link.hash || 'root'}`"
+          :to="{ name: link.name, hash: link.hash }"
+          :class="{ 'is-active': isActive(link) }"
+        >
           {{ link.label }}
         </RouterLink>
       </nav>
@@ -97,7 +102,10 @@ onBeforeUnmount(() => {
           :to="{ name: 'connexion' }"
           class="btn btn--outline btn--sm auth-btn"
         >
-          <span aria-hidden="true">👤</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
           <span class="auth-btn__label">{{ t('nav.signIn') }}</span>
         </RouterLink>
         <RouterLink
@@ -105,7 +113,10 @@ onBeforeUnmount(() => {
           :to="{ name: 'admin-tableau-de-bord' }"
           class="btn btn--ghost btn--sm auth-btn is-connected"
         >
-          <span aria-hidden="true">👤</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
           <span class="auth-btn__label">{{ t('nav.mySpace') }}</span>
         </RouterLink>
 
@@ -117,7 +128,9 @@ onBeforeUnmount(() => {
           :aria-label="t('nav.openMenu')"
           @click="open = true"
         >
-          ☰
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
         </button>
       </div>
     </div>

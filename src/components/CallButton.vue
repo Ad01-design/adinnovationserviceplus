@@ -8,6 +8,7 @@ import { telLink } from '@/lib/utils'
 const POS_KEY = 'ao.callfab.pos'
 const THRESHOLD = 6
 const MARGIN = 10
+const MOBILE_QUERY = '(max-width: 768px)'
 
 const { settings } = useSettings()
 const { t } = useI18n()
@@ -15,6 +16,8 @@ const { t } = useI18n()
 const el = ref(null)
 const pos = ref(null)
 const dragging = ref(false)
+/* Sur mobile le bouton reste fixé au coin inférieur droit : pas de déplacement. */
+const isMobile = ref(typeof window !== 'undefined' && Boolean(window.matchMedia?.(MOBILE_QUERY)?.matches))
 
 const phone = computed(() => settings.value.phone1 || settings.value.phone2 || '')
 
@@ -22,9 +25,9 @@ const phone = computed(() => settings.value.phone1 || settings.value.phone2 || '
    décale vers le haut tant qu'il n'a pas été déplacé à la main. */
 const barVisible = computed(() => !online.value)
 
-/* Position choisie par l'utilisateur, sinon le coin en bas à droite du CSS. */
+/* Position choisie par l'utilisateur sur grand écran, sinon le coin en bas à droite du CSS. */
 const style = computed(() =>
-  pos.value
+  !isMobile.value && pos.value
     ? { left: `${pos.value.x}px`, top: `${pos.value.y}px`, right: 'auto', bottom: 'auto' }
     : null,
 )
@@ -70,7 +73,7 @@ function applyClamped() {
 }
 
 function onPointerDown(event) {
-  if (!el.value) return
+  if (isMobile.value || !el.value) return
   if (event.pointerType === 'mouse' && event.button !== 0) return
 
   const rect = el.value.getBoundingClientRect()
@@ -124,14 +127,25 @@ function onClick(event) {
   event.preventDefault()
 }
 
+let mediaQuery = null
+
+function onMediaChange(event) {
+  isMobile.value = event.matches
+  const saved = event.matches ? null : readSaved()
+  pos.value = saved ? clamp(saved.x, saved.y) : null
+}
+
 onMounted(() => {
-  const saved = readSaved()
+  const saved = isMobile.value ? null : readSaved()
   if (saved) pos.value = clamp(saved.x, saved.y)
+  mediaQuery = window.matchMedia?.(MOBILE_QUERY)
+  mediaQuery?.addEventListener?.('change', onMediaChange)
   window.addEventListener('resize', applyClamped)
   window.addEventListener('orientationchange', applyClamped)
 })
 
 onBeforeUnmount(() => {
+  mediaQuery?.removeEventListener?.('change', onMediaChange)
   window.removeEventListener('resize', applyClamped)
   window.removeEventListener('orientationchange', applyClamped)
 })
