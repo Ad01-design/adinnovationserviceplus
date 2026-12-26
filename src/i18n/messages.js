@@ -54,7 +54,7 @@ const fr = {
   home: {
     heroEyebrow: 'Votre partenaire local',
     intro:
-      'AD INNOVATION SERVICES PLUS réunit une équipe polyvalente au service de la communauté, pour un travail soigné et durable.',
+      'AD INNOVATION SERVICES PLUS réunit une équipe polyvalente. Nous accompagnons nos clients dans la réalisation de leurs projets, de l’installation à la maintenance, avec une attention particulière portée à la qualité, la sécurité, la fiabilité, la modernisation et la satisfaction du client.',
     quoteCta: 'Demander un devis',
     whatsapp: 'WhatsApp',
     panelTitle: 'Nos services',
@@ -69,20 +69,25 @@ const fr = {
     statsDomains: 'domaines d’expertise',
     statsFree: 'Gratuit',
     statsFreeLabel: 'devis et conseils',
-    domainsEyebrow: 'Nos domaines',
-    domainsTitle: 'Un seul partenaire, plusieurs métiers',
+    domainsEyebrow: 'Nos services',
+    domainsTitle: 'Nos services',
     domainsText:
-      'Des démarches administratives à l\'infographie, en passant par la technique, la restauration et l\'événementiel : nous prenons en charge votre besoin de bout en bout.',
-    serviceElectrical: 'Travaux électriques',
-    serviceElectricalDesc: 'Installation, mise aux normes et dépannage pour maisons, commerces et bureaux.',
+      'Notre objectif est simple : offrir un travail de qualité, réalisé avec professionnalisme, rigueur et souci du détail. Notre expertise couvre plusieurs domaines essentiels, notamment l’électricité, la plomberie sanitaire, les installations photovoltaïques, la vidéosurveillance et le carrelage.',
+    serviceElectrical: 'Électricité',
+    serviceElectricalDesc:
+      'Nous réalisons des travaux d’installation, de rénovation et de maintenance électrique pour les bâtiments résidentiels, commerciaux et professionnels.',
     servicePlumbing: 'Plomberie sanitaire',
-    servicePlumbingDesc: 'Installation et réparation de plomberie pour tous types de bâtiments.',
+    servicePlumbingDesc:
+      'Nous intervenons dans l’installation et la maintenance des systèmes de plomberie et des équipements sanitaires.',
     serviceTiling: 'Carrelage',
-    serviceTilingDesc: 'Pose de carrelage pour sols et murs, intérieur et extérieur.',
-    serviceSolar: 'Installation de panneaux solaires',
-    serviceSolarDesc: 'Installation de systèmes photovoltaïques pour particuliers et entreprises.',
-    serviceCCTV: 'Installation de caméras de surveillance',
-    serviceCCTVDesc: 'Installation de systèmes de vidéosurveillance pour la sécurité de vos locaux.',
+    serviceTilingDesc:
+      'Nous réalisons des travaux de carrelage avec une attention particulière portée à la précision, aux finitions et à l’esthétique.',
+    serviceSolar: 'Installation photovoltaïque',
+    serviceSolarDesc:
+      'Nous proposons des solutions d’énergie solaire permettant de produire une électricité plus autonome et adaptée aux besoins des particuliers et des entreprises.',
+    serviceCCTV: 'Caméras de surveillance',
+    serviceCCTVDesc:
+      'Nous installons des systèmes de vidéosurveillance permettant de renforcer la sécurité des maisons, commerces, bureaux et autres installations.',
     categoryTechnical: 'Technique',
     domainsCta: 'Voir tout le catalogue',
     domainsTotal: '{count} prestations au total',
@@ -231,7 +236,7 @@ const fr = {
     contacts: 'Contacts',
     social: 'Réseaux sociaux',
     rights: '© {year} {brand} — Tous droits réservés.',
-    tagline: 'Votre partenaire local pour un travail efficace et durable.',
+    tagline: 'Votre partenaire idéal pour un travail efficace et durable.',
     savoirFaire: 'Savoir-faire :',
   },
 

@@ -48,9 +48,9 @@ const heroTrades = computed(() =>
 const HIGHLIGHTS_DATA = [
   { id: 'electrical', iconName: 'electrical', title: 'home.serviceElectrical', description: 'home.serviceElectricalDesc', category: 'home.categoryTechnical' },
   { id: 'plumbing', iconName: 'plumbing', title: 'home.servicePlumbing', description: 'home.servicePlumbingDesc', category: 'home.categoryTechnical' },
-  { id: 'tiling', iconName: 'tiling', title: 'home.serviceTiling', description: 'home.serviceTilingDesc', category: 'home.categoryTechnical' },
   { id: 'solar', iconName: 'solar', title: 'home.serviceSolar', description: 'home.serviceSolarDesc', category: 'home.categoryTechnical' },
   { id: 'cctv', iconName: 'cctv', title: 'home.serviceCCTV', description: 'home.serviceCCTVDesc', category: 'home.categoryTechnical' },
+  { id: 'tiling', iconName: 'tiling', title: 'home.serviceTiling', description: 'home.serviceTilingDesc', category: 'home.categoryTechnical' },
 ]
 
 const highlights = computed(() =>
