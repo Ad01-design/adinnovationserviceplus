@@ -2876,6 +2876,18 @@ table.data .select {
     font-size: 0.86rem;
   }
 
+  /* L'e-mail est un flex item non sécable : on le rend enveloppable sur mobile. */
+  .footer-contact-meta a {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-contact-meta a svg {
+    vertical-align: middle;
+    margin-right: 7px;
+  }
+
   /* Fix CTA band */
   .cta-band {
     padding: 28px 20px;
