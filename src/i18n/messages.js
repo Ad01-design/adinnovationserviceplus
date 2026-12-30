@@ -207,6 +207,10 @@ const fr = {
     signUp: 'Créer un compte',
     requiresAuth: 'Connectez-vous pour accéder à l’espace d’administration.',
     notAdmin: 'Ce compte ne dispose pas des droits d’administration.',
+    badCredentials:
+      'E-mail ou mot de passe incorrect. Vérifiez le texte saisi (majuscules, espaces) et réessayez.',
+    emailNotConfirmed:
+      'Votre adresse e-mail n’est pas encore confirmée. Ouvrez le lien reçu par e-mail avant de vous connecter.',
   },
 
   signup: {
@@ -648,6 +652,10 @@ const en = {
     signUp: 'Sign Up',
     requiresAuth: 'Sign in to access the admin area.',
     notAdmin: 'This account does not have admin permissions.',
+    badCredentials:
+      'Incorrect email or password. Check the text you typed (capital letters, spaces) and try again.',
+    emailNotConfirmed:
+      'Your email address is not confirmed yet. Open the confirmation link sent to your inbox before signing in.',
   },
 
   signup: {
@@ -1091,6 +1099,10 @@ const ht = {
     signUp: 'Kreye yon kont',
     requiresAuth: 'Konekte pou ou ka antre nan espas administrasyon an.',
     notAdmin: 'Kont sa a pa gen dwa administratè.',
+    badCredentials:
+      'Imèl oswa modpas la pa kòrèk. Tcheke sa ou ekri (lèt majiskil, espas) epi eseye ankò.',
+    emailNotConfirmed:
+      'Adrès imèl ou poko konfime. Louvri lyen konfimasyon ou resevwa a anvan ou konekte.',
   },
 
   signup: {
@@ -1539,6 +1551,10 @@ const es = {
     signUp: 'Crear una cuenta',
     requiresAuth: 'Inicia sesión para acceder al área de administración.',
     notAdmin: 'Esta cuenta no tiene permisos de administración.',
+    badCredentials:
+      'Correo o contraseña incorrectos. Revisa lo que escribiste (mayúsculas, espacios) e inténtalo de nuevo.',
+    emailNotConfirmed:
+      'Tu dirección de correo aún no está confirmada. Abre el enlace de confirmación que recibiste antes de iniciar sesión.',
   },
 
   signup: {

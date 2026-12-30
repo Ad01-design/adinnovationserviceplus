@@ -127,7 +127,11 @@ onMounted(async () => {
             v-model="form.email"
             class="input auth__input"
             type="email"
+            inputmode="email"
             autocomplete="email"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
             :placeholder="t('login.email')"
           />
         </div>
@@ -141,6 +145,9 @@ onMounted(async () => {
               class="input auth__input"
               :type="showPassword ? 'text' : 'password'"
               autocomplete="new-password"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
               :placeholder="t('login.password')"
             />
             <button

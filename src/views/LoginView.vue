@@ -41,7 +41,14 @@ async function submit() {
       router.replace('/')
     }
   } catch (err) {
-    error(err.message)
+    const msg = err?.message || ''
+    if (/invalid login credentials/i.test(msg)) {
+      error(t('login.badCredentials'))
+    } else if (/email not confirmed/i.test(msg)) {
+      error(t('login.emailNotConfirmed'))
+    } else {
+      error(msg)
+    }
   } finally {
     loading.value = false
   }
@@ -81,7 +88,11 @@ onMounted(async () => {
             v-model="form.email"
             class="input auth__input"
             type="email"
+            inputmode="email"
             autocomplete="email"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
             :placeholder="t('login.email')"
           />
         </div>
@@ -95,6 +106,9 @@ onMounted(async () => {
               class="input auth__input"
               :type="showPassword ? 'text' : 'password'"
               autocomplete="current-password"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
               :placeholder="t('login.password')"
             />
             <button
