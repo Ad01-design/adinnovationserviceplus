@@ -181,6 +181,10 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
+          <div class="nav-drawer__lang">
+            <LangSwitcher class="lang-switch--full" />
+          </div>
+
           <nav class="nav-drawer__links">
             <RouterLink
               v-for="link in links"
@@ -226,8 +230,6 @@ onBeforeUnmount(() => {
             </button>
 
             <PwaMenu variant="inline" />
-
-            <LangSwitcher class="lang-switch--full" />
 
             <p class="nav-drawer__meta">{{ settings.address }}</p>
             <p class="nav-drawer__meta">{{ settings.hours }}</p>

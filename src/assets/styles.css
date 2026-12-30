@@ -951,6 +951,17 @@ img {
   color: var(--gold-600);
 }
 
+/* 2b. Sélecteur de langue en haut du menu, juste sous l'en-tête. */
+.nav-drawer__lang {
+  display: flex;
+  justify-content: center;
+  padding: 14px 20px 4px;
+}
+
+.nav-drawer__lang .lang-switch {
+  width: min(100%, 250px);
+}
+
 /* 3. Actions : boutons empilés en bas du panneau. */
 .nav-drawer__foot {
   display: grid;
@@ -960,8 +971,7 @@ img {
 }
 
 /* Boutons plus étroits que le panneau, centrés dans la colonne. */
-.nav-drawer__action,
-.nav-drawer__foot .lang-switch {
+.nav-drawer__action {
   justify-self: center;
   width: min(100%, 250px);
 }
