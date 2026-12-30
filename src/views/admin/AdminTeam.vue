@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import ModalDialog from '@/components/ModalDialog.vue'
-import { createTeamMember, deleteTeamMember, updateTeamMember } from '@/lib/api'
+import { createTeamMember, deleteTeamMember, getTeamAll, updateTeamMember } from '@/lib/api'
 import { useToast } from '@/composables/useToast'
 import { useI18n } from '@/i18n'
 
@@ -79,7 +79,7 @@ async function save() {
     if (editingId.value) {
       const updated = await updateTeamMember(editingId.value, payload)
       const index = team.value.findIndex((m) => m.id === editingId.value)
-      if (index !== -1) team.value[index] = { ...team.value[index], ...payload }
+      if (index !== -1) team.value[index] = updated || { ...team.value[index], ...payload }
       success(t('admin.toastTeamUpdated'))
     } else {
       const created = await createTeamMember(payload)
@@ -100,7 +100,7 @@ async function toggleField(member, field) {
   try {
     const updated = await updateTeamMember(member.id, { [field]: next })
     const index = team.value.findIndex((m) => m.id === member.id)
-    if (index !== -1) team.value[index] = { ...member, [field]: next }
+    if (index !== -1) team.value[index] = updated || { ...member, [field]: next }
   } catch (err) {
     error(err.message)
   }
@@ -120,7 +120,6 @@ async function remove(member) {
 async function loadAll() {
   loading.value = true
   try {
-    const { getTeamAll } = await import('@/lib/api')
     team.value = await getTeamAll()
   } catch (err) {
     error(err.message)
@@ -171,8 +170,19 @@ onMounted(() => loadAll())
           <tbody>
             <tr v-for="member in filtered" :key="member.id">
               <td>
-                <strong>{{ member.name }}</strong>
-                <div class="small muted">{{ member.bio?.slice(0, 60) }}{{ member.bio?.length > 60 ? '...' : '' }}</div>
+                <div class="user-cell">
+                  <img
+                    v-if="member.photo"
+                    class="admin-thumb admin-thumb--round"
+                    :src="member.photo"
+                    :alt="member.name"
+                    loading="lazy"
+                  />
+                  <div>
+                    <strong>{{ member.name }}</strong>
+                    <div class="small muted">{{ member.bio?.slice(0, 60) }}{{ member.bio?.length > 60 ? '…' : '' }}</div>
+                  </div>
+                </div>
               </td>
               <td><span class="badge">{{ member.role }}</span></td>
               <td class="small">{{ member.sort_order }}</td>

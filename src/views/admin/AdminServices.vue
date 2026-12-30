@@ -163,6 +163,7 @@ onMounted(() => loadAll())
             <tr>
               <th>{{ t('admin.thService') }}</th>
               <th>{{ t('admin.thCategory') }}</th>
+              <th>{{ t('admin.thPrice') }}</th>
               <th>{{ t('admin.thOrder') }}</th>
               <th>{{ t('admin.thOnline') }}</th>
               <th>{{ t('admin.thShowcase') }}</th>
@@ -176,6 +177,7 @@ onMounted(() => loadAll())
                 <div class="small muted">/{{ service.slug }}</div>
               </td>
               <td><span class="badge">{{ service.category }}</span></td>
+              <td class="small">{{ service.price_from || '—' }}</td>
               <td class="small">{{ service.sort_order }}</td>
               <td>
                 <label class="checkbox">

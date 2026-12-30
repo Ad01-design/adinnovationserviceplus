@@ -1,10 +1,14 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import ModalDialog from '@/components/ModalDialog.vue'
-import { createRealisation, deleteRealisation, updateRealisation } from '@/lib/api'
+import {
+  createRealisation,
+  deleteRealisation,
+  getRealisationsAll,
+  updateRealisation,
+} from '@/lib/api'
 import { useToast } from '@/composables/useToast'
 import { useI18n } from '@/i18n'
-import { slugify } from '@/lib/utils'
 
 const realisations = ref([])
 const loading = ref(false)
@@ -71,16 +75,19 @@ async function save() {
 
   saving.value = true
   const payload = {
-    ...draft,
     title: draft.title.trim(),
-    slug: draft.title.trim() ? slugify(draft.title) : '',
+    description: draft.description.trim() || null,
+    image: draft.image.trim() || null,
+    category: draft.category.trim() || null,
+    active: Boolean(draft.active),
+    featured: Boolean(draft.featured),
   }
 
   try {
     if (editingId.value) {
       const updated = await updateRealisation(editingId.value, payload)
       const index = realisations.value.findIndex((r) => r.id === editingId.value)
-      if (index !== -1) realisations.value[index] = { ...realisations.value[index], ...payload }
+      if (index !== -1) realisations.value[index] = updated || { ...realisations.value[index], ...payload }
       success(t('admin.toastRealisationUpdated'))
     } else {
       const created = await createRealisation(payload)
@@ -101,7 +108,7 @@ async function toggleField(realisation, field) {
   try {
     const updated = await updateRealisation(realisation.id, { [field]: next })
     const index = realisations.value.findIndex((r) => r.id === realisation.id)
-    if (index !== -1) realisations.value[index] = { ...realisation, [field]: next }
+    if (index !== -1) realisations.value[index] = updated || { ...realisation, [field]: next }
   } catch (err) {
     error(err.message)
   }
@@ -121,7 +128,6 @@ async function remove(realisation) {
 async function loadAll() {
   loading.value = true
   try {
-    const { getRealisationsAll } = await import('@/lib/api')
     realisations.value = await getRealisationsAll()
   } catch (err) {
     error(err.message)
@@ -172,8 +178,19 @@ onMounted(() => loadAll())
           <tbody>
             <tr v-for="realisation in filtered" :key="realisation.id">
               <td>
-                <strong>{{ realisation.title }}</strong>
-                <div class="small muted">{{ realisation.description?.slice(0, 60) }}{{ realisation.description?.length > 60 ? '...' : '' }}</div>
+                <div class="user-cell">
+                  <img
+                    v-if="realisation.image"
+                    class="admin-thumb"
+                    :src="realisation.image"
+                    :alt="realisation.title"
+                    loading="lazy"
+                  />
+                  <div>
+                    <strong>{{ realisation.title }}</strong>
+                    <div class="small muted">{{ realisation.description?.slice(0, 60) }}{{ realisation.description?.length > 60 ? '…' : '' }}</div>
+                  </div>
+                </div>
               </td>
               <td><span class="badge">{{ realisation.category }}</span></td>
               <td>

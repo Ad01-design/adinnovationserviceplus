@@ -13,7 +13,7 @@ import { telLink } from '@/lib/utils'
 const route = useRoute()
 const { settings } = useSettings()
 const { t } = useI18n()
-const { isAuthenticated, init, logout } = useAuth()
+const { isAuthenticated, isAdmin, init, logout } = useAuth()
 const { success } = useToast()
 
 const open = ref(false)
@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
           <span class="auth-btn__label">{{ t('nav.signIn') }}</span>
         </RouterLink>
         <RouterLink
-          v-else
+          v-else-if="isAdmin"
           :to="{ name: 'admin-tableau-de-bord' }"
           class="btn btn--ghost btn--sm auth-btn is-connected"
         >
@@ -119,6 +119,20 @@ onBeforeUnmount(() => {
           </svg>
           <span class="auth-btn__label">{{ t('nav.mySpace') }}</span>
         </RouterLink>
+        <button
+          v-else
+          type="button"
+          class="btn btn--outline btn--sm auth-btn is-connected"
+          :title="t('common.logout')"
+          @click="signOut"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" x2="9" y1="12" y2="12" />
+          </svg>
+          <span class="auth-btn__label">{{ t('common.logout') }}</span>
+        </button>
 
         <button
           class="nav-toggle"
@@ -193,7 +207,7 @@ onBeforeUnmount(() => {
               {{ t('nav.signIn') }}
             </RouterLink>
             <RouterLink
-              v-else
+              v-else-if="isAdmin"
               class="btn btn--dark nav-drawer__action"
               :to="{ name: 'admin-tableau-de-bord' }"
             >

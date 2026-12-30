@@ -172,8 +172,55 @@ export async function deleteMessage(id) {
 }
 
 /* ==========================================================================
+ *  DEVIS (demandes de devis)
+ * ========================================================================== */
+
+export async function listQuotes() {
+  const client = await sb()
+  return unwrap(await client.from('quotes').select('*').order('created_at', { ascending: false }))
+}
+
+export async function setQuoteStatus(id, status) {
+  const client = await sb()
+  return unwrap(await client.from('quotes').update({ status }).eq('id', id).select().single())
+}
+
+export async function deleteQuote(id) {
+  const client = await sb()
+  unwrap(await client.from('quotes').delete().eq('id', id))
+  return true
+}
+
+/* ==========================================================================
  *  AUTHENTIFICATION (espace admin)
  * ========================================================================== */
+
+/** Vérifie l'appartenance à `public.admins` via la fonction SQL sécurisée. */
+export async function isAdmin() {
+  const client = await sb()
+  const { data, error } = await client.rpc('is_admin')
+  if (error) throw new Error(error.message)
+  return Boolean(data)
+}
+
+/** Liste tous les utilisateurs inscrits et leur rôle (réservé aux admins). */
+export async function listUsers() {
+  const client = await sb()
+  const { data, error } = await client.rpc('list_users_admin')
+  if (error) throw new Error(error.message)
+  return data ?? []
+}
+
+/** Accorde ou retire le rôle administrateur à un utilisateur (réservé aux admins). */
+export async function setUserAdmin(userId, makeAdmin) {
+  const client = await sb()
+  const { data, error } = await client.rpc('set_user_admin', {
+    target_user_id: userId,
+    make_admin: Boolean(makeAdmin),
+  })
+  if (error) throw new Error(error.message)
+  return Boolean(data)
+}
 
 export async function getSession() {
   const client = await sb()
@@ -189,8 +236,8 @@ export async function signIn(email, password) {
 }
 
 /**
- * Création de compte. Renvoie la session, ou `null` quand Supabase exige
- * d'abord la confirmation de l'adresse e-mail.
+ * Création de compte. Renvoie `{ user, session }` : `session` est `null`
+ * quand Supabase exige d'abord la confirmation de l'adresse e-mail.
  */
 export async function signUp(fullName, email, password) {
   const client = await sb()
@@ -200,7 +247,7 @@ export async function signUp(fullName, email, password) {
     options: { data: { full_name: fullName } },
   })
   if (error) throw new Error(error.message)
-  return data.session ?? null
+  return data
 }
 
 export async function signOut() {

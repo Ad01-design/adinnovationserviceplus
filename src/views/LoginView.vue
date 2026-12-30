@@ -8,24 +8,38 @@ import { useI18n } from '@/i18n'
 
 const route = useRoute()
 const router = useRouter()
-const { login, init, isAuthenticated } = useAuth()
+const { login, init, isAuthenticated, isAdmin } = useAuth()
 const { settings, load } = useSettings()
-const { success, error } = useToast()
+const { success, error, info } = useToast()
 const { t } = useI18n()
 
 const form = reactive({ email: '', password: '' })
 const loading = ref(false)
 const showPassword = ref(false)
 
-const redirectTarget = () =>
-  typeof route.query.redirect === 'string' ? route.query.redirect : '/admin'
+const redirectTarget = () => {
+  const q = route.query.redirect
+  return typeof q === 'string' && q.startsWith('/') ? q : '/admin'
+}
 
 async function submit() {
+  if (!form.email.trim() || !form.password) {
+    error(t('login.requiresAuth'))
+    return
+  }
   loading.value = true
   try {
-    await login(form.email.trim(), form.password)
-    success(t('login.ok'))
-    router.replace(redirectTarget())
+    const result = await login(form.email.trim(), form.password)
+    if (result.isAdmin) {
+      success(t('login.ok'))
+      router.replace(redirectTarget())
+    } else if (route.query.redirect) {
+      info(t('login.notAdmin'))
+      router.replace('/')
+    } else {
+      success(t('login.ok'))
+      router.replace('/')
+    }
   } catch (err) {
     error(err.message)
   } finally {
@@ -36,7 +50,9 @@ async function submit() {
 onMounted(async () => {
   load()
   await init()
-  if (isAuthenticated.value) router.replace(redirectTarget())
+  if (isAuthenticated.value && isAdmin.value) {
+    router.replace(redirectTarget())
+  }
 })
 </script>
 
@@ -55,7 +71,8 @@ onMounted(async () => {
         </svg>
       </RouterLink>
 
-      <h1 class="auth__title">Welcome Back</h1>
+      <h1 class="auth__title">{{ t('login.title') }}</h1>
+      <p class="auth__sub">{{ t('login.text', { brand: settings.brand_name }) }}</p>
 
       <form class="form" novalidate @submit.prevent="submit">
         <div class="field">
@@ -122,15 +139,15 @@ onMounted(async () => {
 
         <button class="btn btn--block auth__submit" type="submit" :disabled="loading">
           <span v-if="loading" class="spinner" aria-hidden="true" />
-          Login
+          {{ loading ? t('login.submitting') : t('login.submit') }}
         </button>
       </form>
 
-      <a class="auth__forgot" :href="`mailto:${settings.email}`">Forgot Password?</a>
+      <a class="auth__forgot" :href="`mailto:${settings.email}`">{{ t('login.forgot') }}</a>
 
       <p class="auth__alt">
-        <span>Don’t have an account?</span>
-        <RouterLink to="/inscription">Sign Up</RouterLink>
+        <span>{{ t('login.noAccount') }}</span>
+        <RouterLink to="/inscription">{{ t('login.signUp') }}</RouterLink>
       </p>
     </div>
   </div>

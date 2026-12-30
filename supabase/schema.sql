@@ -54,6 +54,165 @@ $$;
 
 grant execute on function public.is_admin() to anon, authenticated;
 
+-- ---------------------------------------------------------------------------
+--  Profils utilisateurs + fonctions d'administration des comptes.
+--  Permet au tableau de bord /admin d'afficher tous les utilisateurs inscrits,
+--  leurs informations et leur statut (admin / utilisateur simple).
+-- ---------------------------------------------------------------------------
+create table if not exists public.profiles (
+  id         uuid primary key references auth.users (id) on delete cascade,
+  full_name  text,
+  email      text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+drop trigger if exists profiles_touch_updated_at on public.profiles;
+create trigger profiles_touch_updated_at
+  before update on public.profiles
+  for each row execute function public.touch_updated_at();
+
+alter table public.profiles enable row level security;
+
+drop policy if exists "profiles_read_own_or_admin" on public.profiles;
+create policy "profiles_read_own_or_admin"
+  on public.profiles for select
+  to authenticated
+  using (id = auth.uid() or public.is_admin());
+
+drop policy if exists "profiles_update_own_or_admin" on public.profiles;
+create policy "profiles_update_own_or_admin"
+  on public.profiles for update
+  to authenticated
+  using (id = auth.uid() or public.is_admin())
+  with check (id = auth.uid() or public.is_admin());
+
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.profiles (id, full_name, email, created_at)
+  values (
+    new.id,
+    nullif(trim(coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', '')), ''),
+    new.email,
+    coalesce(new.created_at, now())
+  )
+  on conflict (id) do update set
+    full_name = coalesce(
+      nullif(trim(coalesce(excluded.full_name, '')), ''),
+      public.profiles.full_name
+    ),
+    email = coalesce(excluded.email, public.profiles.email),
+    updated_at = now();
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert or update of email, raw_user_meta_data on auth.users
+  for each row execute function public.handle_new_user();
+
+-- Synchronise les comptes déjà existants dans auth.users
+insert into public.profiles (id, full_name, email, created_at)
+select
+  u.id,
+  nullif(trim(coalesce(u.raw_user_meta_data->>'full_name', u.raw_user_meta_data->>'name', '')), ''),
+  u.email,
+  coalesce(u.created_at, now())
+from auth.users u
+on conflict (id) do update set
+  full_name = coalesce(
+    nullif(trim(coalesce(excluded.full_name, '')), ''),
+    public.profiles.full_name
+  ),
+  email = coalesce(excluded.email, public.profiles.email),
+  updated_at = now();
+
+-- Liste tous les comptes enregistrés (réservé strictement aux administrateurs).
+create or replace function public.list_users_admin()
+returns table (
+  id                 uuid,
+  full_name          text,
+  email              text,
+  role               text,
+  is_admin           boolean,
+  email_confirmed_at timestamptz,
+  last_sign_in_at    timestamptz,
+  created_at         timestamptz
+)
+language plpgsql
+stable
+security definer
+set search_path = public, auth
+as $$
+begin
+  if not public.is_admin() then
+    raise exception 'Accès refusé : droits administrateur requis.';
+  end if;
+
+  return query
+  select
+    u.id,
+    coalesce(
+      nullif(trim(p.full_name), ''),
+      nullif(trim(coalesce(u.raw_user_meta_data->>'full_name', u.raw_user_meta_data->>'name', '')), '')
+    ) as full_name,
+    u.email::text as email,
+    case when a.user_id is not null then 'admin' else 'user' end as role,
+    (a.user_id is not null) as is_admin,
+    u.email_confirmed_at,
+    u.last_sign_in_at,
+    u.created_at
+  from auth.users u
+  left join public.profiles p on p.id = u.id
+  left join public.admins a on a.user_id = u.id
+  order by u.created_at desc;
+end;
+$$;
+
+revoke all on function public.list_users_admin() from public, anon;
+grant execute on function public.list_users_admin() to authenticated;
+
+-- Promouvoir ou rétrograder un utilisateur (réservé strictement aux admins).
+create or replace function public.set_user_admin(target_user_id uuid, make_admin boolean)
+returns boolean
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+begin
+  if not public.is_admin() then
+    raise exception 'Accès refusé : droits administrateur requis.';
+  end if;
+
+  if target_user_id is null then
+    raise exception 'Utilisateur invalide.';
+  end if;
+
+  if target_user_id = auth.uid() and not make_admin then
+    raise exception 'Vous ne pouvez pas retirer vos propres droits administrateur.';
+  end if;
+
+  if make_admin then
+    insert into public.admins (user_id)
+    values (target_user_id)
+    on conflict (user_id) do nothing;
+  else
+    delete from public.admins where user_id = target_user_id;
+  end if;
+
+  return make_admin;
+end;
+$$;
+
+revoke all on function public.set_user_admin(uuid, boolean) from public, anon;
+grant execute on function public.set_user_admin(uuid, boolean) to authenticated;
+
 -- ===========================================================================
 --  1. SERVICES
 -- ===========================================================================
@@ -298,111 +457,5 @@ create policy "realisations_write_admin"
   on public.realisations for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
--- ===========================================================================
---  7. DONNÉES DE DÉPART
--- ===========================================================================
-
--- ---- Coordonnées / identité ------------------------------------------------
-insert into public.site_settings (key, value) values
-  ('brand_name',    'AD INNOVATION SERVICES PLUS'),
-  ('tagline',       'Votre partenaire idéal pour un travail efficace et durable.'),
-  ('about',         'Des démarches administratives aux travaux d''électricité et de froid, de la maintenance informatique et de l''infographie à la cuisine, à la pâtisserie, à la restauration et à la décoration d''événements — AD INNOVATION SERVICES PLUS prend tout en charge pour les particuliers, les commerçants et les entreprises. Une seule équipe, plusieurs métiers, un travail soigné.'),
-  ('phone1',        '(509) 4076-8840'),
-  ('phone2',        '(509) 3873-3401'),
-  ('phone3',        '(509) 4386-2027'),
-  ('whatsapp',      '50940768840'),
-  ('email',         'infos.adinnovation@gmail.com'),
-  ('address',       'Ouanaminthe, Manquette/Haïti'),
-  ('hours',         'Lundi – Samedi : 08h00 – 20h00'),
-  ('tiktok',        'https://tiktok.com/@adinnovationsp'),
-  ('facebook',      'https://www.facebook.com/share/19XdU342hc/'),
-  ('instagram',     'https://instagram.com/adinnovation01?obrf=MWlyM2F1aHVtczI1Zw%3D%3D'),
-  ('savoir_faire',  'Informatique · Intelligence artificielle · Réseau · Marketing'),
-  ('why_rapidite',  'Rapidité — nous répondons et intervenons sans faire traîner les choses.'),
-  ('why_efficacite','Efficacité — une seule équipe pour vos démarches, vos installations et vos créations.'),
-  ('why_satisfaction','Satisfaction — votre validation avant de passer à l''étape suivante.'),
-  ('why_prix',      'Prix abordable — des devis clairs, sans frais cachés.')
-on conflict (key) do nothing;
-
--- ---- Catalogue de services -------------------------------------------------
-insert into public.services (slug, title, description, icon, category, price_from, featured, sort_order) values
-  ('aide-demarches-administratives',
-   'Aide et démarches administratives',
-   'Assistance visa, constitution et suivi de dossiers, renseignements et accompagnement pas à pas dans vos formalités.',
-   '🗂️', 'Administratif', 'Sur devis', true, 10),
-
-  ('electricite',
-   'Électricité',
-   'Installation, mise aux normes et dépannage électrique pour maisons, boutiques et bureaux.',
-   '💡', 'Technique', 'Sur devis', true, 20),
-
-  ('refrigeration-froid',
-   'Réfrigération & Froid',
-   'Installation, entretien et réparation de congélateurs, vitrines réfrigérées et chambres froides.',
-   '❄️', 'Technique', 'Sur devis', false, 30),
-
-  ('cuisine',
-   'Cuisine',
-   'Préparation de repas pour particuliers, réunions et petites réceptions, à emporter ou en place.',
-   '🍳', 'Restauration', 'Sur devis', false, 40),
-
-  ('patisserie',
-   'Pâtisserie',
-   'Gâteaux, pâtisseries et douceurs sur commande pour anniversaires, mariages et baptêmes.',
-   '🎂', 'Restauration', 'Sur devis', false, 50),
-
-  ('restauration-livraison',
-   'Restauration & Livraison',
-   'Repas préparés et livraison à domicile ou au bureau sur simple commande.',
-   '🛵', 'Restauration', 'Sur devis', false, 60),
-
-  ('service-traiteur',
-   'Service traiteur',
-   'Organisation complète du service traiteur pour vos événements : menus, logistique et service sur place.',
-   '🍽️', 'Événementiel', 'Sur devis', true, 70),
-
-  ('decoration',
-   'Décoration',
-   'Décoration d''intérieur et mise en scène d''événements : espaces, tables, ambiance et finitions.',
-   '🎀', 'Événementiel', 'Sur devis', false, 80),
-
-  ('conception',
-   'Conception',
-   'Conception de projets et d''installations : plans, schémas techniques, dimensionnement et devis détaillé.',
-   '📐', 'Technique', 'Sur devis', false, 90),
-
-  ('communication-marketing',
-   'Communication & Marketing',
-   'Stratégie de communication, animation de vos réseaux sociaux et promotion de votre activité.',
-   '📣', 'Digital & Communication', 'Sur devis', true, 100),
-
-  ('informatique-maintenance',
-   'Informatique (maintenance)',
-   'Entretien d''ordinateurs, installation de logiciels, sauvegarde de données et assistance technique.',
-   '💻', 'Digital & Communication', 'Sur devis', false, 110),
-
-  ('infographie',
-   'Infographie',
-   'Création de logos, flyers, affiches, cartes de visite, bâches et supports de communication.',
-   '🎨', 'Digital & Communication', 'Sur devis', true, 120),
-
-  ('realisation-cv',
-   'Réalisation de CV',
-   'Rédaction et mise en page de CV et lettres de motivation modernes, prêts à envoyer.',
-   '📄', 'Bureautique & Fournitures', 'Sur devis', false, 130),
-
-  ('assistance-en-ligne',
-   'Assistance en ligne',
-   'Aide à distance pour vos démarches en ligne, dépôts de dossiers et remplissage de formulaires.',
-   '🌐', 'Bureautique & Fournitures', 'Sur devis', false, 140),
-
-  ('bureautique',
-   'Bureautique',
-   'Saisie, mise en forme, impression et reliure de vos documents administratifs ou commerciaux.',
-   '🖨️', 'Bureautique & Fournitures', 'Sur devis', false, 150),
-
-  ('vente-fournitures',
-   'Vente de fournitures',
-   'Fournitures scolaires et de bureau, consommables d''impression et petit matériel.',
-   '📦', 'Bureautique & Fournitures', 'Sur devis', false, 160)
-on conflict (slug) do nothing;
+-- Aucune donnée de démonstration : renseignez le catalogue et les paramètres
+-- depuis l'espace d'administration (/admin) ou avec vos propres INSERT.

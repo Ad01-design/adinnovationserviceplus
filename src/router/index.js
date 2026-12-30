@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuth } from '@/composables/useAuth'
 import { useToast } from '@/composables/useToast'
+import { useI18n } from '@/i18n'
 
 const routes = [
   {
@@ -51,6 +52,12 @@ const routes = [
         meta: { title: 'Tableau de bord' },
       },
       {
+        path: 'devis',
+        name: 'admin-devis',
+        component: () => import('@/views/admin/AdminQuotes.vue'),
+        meta: { title: 'Demandes de devis' },
+      },
+      {
         path: 'services',
         name: 'admin-services',
         component: () => import('@/views/admin/AdminServices.vue'),
@@ -80,6 +87,12 @@ const routes = [
         component: () => import('@/views/admin/AdminRealisations.vue'),
         meta: { title: 'Réalisations' },
       },
+      {
+        path: 'utilisateurs',
+        name: 'admin-utilisateurs',
+        component: () => import('@/views/admin/AdminUsers.vue'),
+        meta: { title: 'Utilisateurs' },
+      },
     ],
   },
   {
@@ -107,12 +120,13 @@ router.beforeEach(async (to) => {
 
   if (!to.meta.requiresAuth) return true
 
-  const { init, isAuthenticated } = useAuth()
+  const { init, isAuthenticated, isAdmin } = useAuth()
   await init()
-  if (isAuthenticated.value) return true
+  if (isAuthenticated.value && isAdmin.value) return true
 
   const { info } = useToast()
-  info('Connectez-vous pour accéder à l’espace d’administration.')
+  const { t } = useI18n()
+  info(t(isAuthenticated.value ? 'login.notAdmin' : 'login.requiresAuth'))
   return { name: 'connexion', query: { redirect: to.fullPath } }
 })
 

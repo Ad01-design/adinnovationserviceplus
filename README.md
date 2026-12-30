@@ -39,15 +39,15 @@ every request fails with an explicit "Supabase n'est pas configuré" error.
    > Security note: a new account is **not** an admin by itself. Admins are the users listed in
    > `public.admins` (step 4). Anyone who signs up can log in but cannot write to the database
    > until you add them to that allowlist.
-6. Copy the config:
+6. Configure the environment variables:
 
-   ```bash
-   cp .env.example .env
-   ```
+   - **On Vercel** (recommended for production): add `VITE_SUPABASE_URL` and
+     `VITE_SUPABASE_ANON_KEY` in **Project Settings → Environment Variables**, then redeploy.
+     The keys stay out of the repository.
+   - **Locally**: copy `.env.example` to `.env` (gitignored) and fill in the same two values.
 
-   Fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (found in
-   **Project Settings → API**). The anon key is safe to expose in the browser **only because RLS is
-   enabled** — never put the `service_role` key in `VITE_*` variables.
+   Both are found in **Project Settings → API**. The anon key is safe to expose in the browser
+   **only because RLS is enabled** — never put the `service_role` key in `VITE_*` variables.
 7. Restart the dev server (`npm run dev`) — you are now reading live data.
 
 Security model (from `schema.sql`):
@@ -69,7 +69,7 @@ Security model (from `schema.sql`):
 | `/devis`     | Quote request form → `quotes` table (pre-fillable from a service)    |
 | `/connexion` | Admin login (Supabase Auth)                                          |
 | `/inscription` | Sign-up page (creates a Supabase Auth account)                     |
-| `/admin`     | Dashboard, quotes, messages, service CRUD, site settings             |
+| `/admin`     | Dashboard, quote requests, messages, services/team/portfolio CRUD, site settings |
 
 Mobile: the header collapses into a slide-in side drawer (hamburger → overlay + right-hand panel).
 

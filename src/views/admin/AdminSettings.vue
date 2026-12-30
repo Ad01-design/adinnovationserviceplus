@@ -117,6 +117,10 @@ onMounted(() => load(true))
             <label for="set-tiktok">TikTok</label>
             <input id="set-tiktok" v-model="form.tiktok" class="input" type="url" />
           </div>
+          <div class="field">
+            <label for="set-instagram">Instagram</label>
+            <input id="set-instagram" v-model="form.instagram" class="input" type="url" />
+          </div>
         </div>
       </div>
     </div>
