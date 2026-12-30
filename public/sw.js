@@ -12,7 +12,7 @@
    - Les appels à Supabase et tout ce qui n'est pas en GET passent sans cache.
    ========================================================================== */
 
-const VERSION = 'ao-v3'
+const VERSION = 'ao-__SW_VERSION__'
 const SHELL_CACHE = `${VERSION}-shell`
 const ASSET_CACHE = `${VERSION}-assets`
 const base = new URL(self.registration.scope)
@@ -32,6 +32,8 @@ self.addEventListener('install', (event) => {
       const cache = await caches.open(SHELL_CACHE)
       // On met en cache un par un : un fichier manquant ne fait pas échouer l'install.
       await Promise.all(SHELL.map((request) => cache.add(request).catch(() => null)))
+      // Active immédiatement la nouvelle version dès qu'elle est prête.
+      await self.skipWaiting()
     })(),
   )
 })

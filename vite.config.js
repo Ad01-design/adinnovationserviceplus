@@ -1,9 +1,30 @@
 import { fileURLToPath, URL } from 'node:url'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
+/** Stamp a unique version into dist/sw.js on every build so PWA auto-updates on deploy. */
+function swVersionPlugin() {
+  const version = Date.now().toString(36)
+  return {
+    name: 'sw-version-stamp',
+    apply: 'build',
+    closeBundle() {
+      const swPath = resolve(process.cwd(), 'dist/sw.js')
+      try {
+        const content = readFileSync(swPath, 'utf8')
+        const updated = content.replace(/__SW_VERSION__/g, version)
+        if (updated !== content) writeFileSync(swPath, updated, 'utf8')
+      } catch {
+        /* sw.js absent */
+      }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), swVersionPlugin()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

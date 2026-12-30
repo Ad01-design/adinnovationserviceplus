@@ -52,10 +52,50 @@ export function initPwa() {
   })
 
   if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    let refreshing = false
+    const hadController = Boolean(navigator.serviceWorker.controller)
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      // Reload once when a new deployment takes over (never on first visit).
+      if (!hadController || refreshing) return
+      refreshing = true
+      window.location.reload()
+    })
+
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch(() => {
-        /* navigateur non compatible : on ignore */
-      })
+      navigator.serviceWorker
+        .register('/sw.js', { updateViaCache: 'none' })
+        .then((registration) => {
+          // If a new SW is already waiting, activate it right away.
+          if (registration.waiting) {
+            registration.waiting.postMessage('SKIP_WAITING')
+          }
+
+          registration.addEventListener('updatefound', () => {
+            const installing = registration.installing
+            if (!installing) return
+            installing.addEventListener('statechange', () => {
+              if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+                installing.postMessage('SKIP_WAITING')
+              }
+            })
+          })
+
+          // Re-check for new deployments whenever the user returns to the app.
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+              registration.update().catch(() => {})
+            }
+          })
+
+          // Periodic check for long-running open tabs (every 30 minutes).
+          setInterval(() => {
+            registration.update().catch(() => {})
+          }, 30 * 60 * 1000)
+        })
+        .catch(() => {
+          /* navigateur non compatible : on ignore */
+        })
     })
   }
 }
