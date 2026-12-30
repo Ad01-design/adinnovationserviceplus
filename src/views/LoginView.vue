@@ -72,7 +72,6 @@ onMounted(async () => {
       </RouterLink>
 
       <h1 class="auth__title">{{ t('login.title') }}</h1>
-      <p class="auth__sub">{{ t('login.text', { brand: settings.brand_name }) }}</p>
 
       <form class="form" novalidate @submit.prevent="submit">
         <div class="field">

@@ -2238,85 +2238,85 @@ table.data .select {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 40px 20px;
-  background: radial-gradient(900px 400px at 50% -20%, var(--navy-700), transparent),
-    var(--navy-900);
+  padding: 24px 20px;
+  background: #1c1a18;
 }
 
 .auth__card {
   position: relative;
-  width: min(430px, 100%);
+  width: min(440px, 100%);
   background: #fff;
-  border-radius: 26px;
-  padding: 42px 30px 30px;
-  box-shadow: var(--shadow-lg);
+  border-radius: 28px;
+  padding: 48px 32px 40px;
+  box-shadow: 0 30px 70px -25px rgba(0, 0, 0, 0.55);
 }
 
-/* Fermer : carré doré en haut à droite, ramène au site public. */
+/* Fermer : cercle clair en haut à droite, ramène au site public. */
 .auth__close {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 44px;
-  height: 44px;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
-  border-radius: 13px;
-  background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
-  color: #3b2500;
-  box-shadow: 0 12px 22px -12px rgba(217, 138, 5, 0.8);
-  transition: transform 0.15s ease, filter 0.2s ease;
+  border-radius: 50%;
+  background: #faf5ec;
+  color: #4b4034;
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background 0.2s ease;
 }
 
 .auth__close:hover {
-  color: #3b2500;
+  color: #1b1510;
+  background: #f2e8d7;
   transform: translateY(-1px);
-  filter: brightness(1.06);
 }
 
 .auth__title {
-  margin: 0 0 8px;
+  margin: 0 0 38px;
   text-align: center;
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1b1510;
 }
 
 .auth__sub {
-  margin: 0 0 26px;
+  margin: -20px 0 26px;
   text-align: center;
   font-size: 0.9rem;
-  color: var(--text-muted);
+  color: #7b7166;
 }
 
 .auth .form {
   gap: 18px;
 }
 
-/* Champs pleins, sans bordure, sur un fond bleu très clair. */
+/* Champs crème à bords arrondis, comme dans la maquette. */
 .auth__input {
-  background: #eef2fb;
-  border-color: transparent;
+  background: #fbf7ef;
+  border: 1px solid #efe5d5;
   border-radius: 14px;
   padding: 16px 18px;
-  font-size: 1rem;
+  font-size: 1.05rem;
+  color: #1b1510;
 }
 
 .auth__input::placeholder {
-  color: #7c8aa5;
+  color: #8d8274;
 }
 
 .auth__input:focus {
   background: #fff;
-  border-color: var(--navy-600);
-  box-shadow: 0 0 0 4px rgba(28, 78, 136, 0.14);
+  border-color: #dfb45c;
+  box-shadow: 0 0 0 4px rgba(223, 180, 92, 0.22);
 }
 
-/* Champ « Full Name » : fond blanc et fine bordure, comme dans la maquette. */
 .auth__input--plain {
-  background: #fff;
-  border-color: #e3e6ef;
+  background: #fbf7ef;
+  border-color: #efe5d5;
 }
 
 .auth__password {
@@ -2341,44 +2341,46 @@ table.data .select {
   border: 0;
   border-radius: 50%;
   background: #fff;
-  color: var(--navy-700);
+  color: #5b2c92;
   cursor: pointer;
-  box-shadow: 0 8px 16px -8px rgba(11, 37, 69, 0.55);
+  box-shadow: 0 8px 16px -8px rgba(27, 21, 16, 0.4);
   transition: color 0.15s ease;
 }
 
 .auth__eye:hover {
-  color: var(--gold-600);
+  color: #3f1d68;
 }
 
-/* Bouton plein : exactement l'or de la marque (identique à .btn--primary). */
+/* Bouton pilule doré avec halo, exactement comme dans la maquette. */
 .auth__submit {
-  margin-top: 4px;
-  padding: 16px 22px;
-  border-radius: 12px;
+  margin-top: 6px;
+  padding: 17px 22px;
+  border-radius: 999px;
   font-size: 1.08rem;
-  color: #3b2500;
-  background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
-  box-shadow: 0 16px 28px -16px rgba(217, 138, 5, 0.8);
+  font-weight: 700;
+  color: #1b1510;
+  background: #dfb45c;
+  box-shadow: 0 14px 30px -10px rgba(223, 180, 92, 0.75);
 }
 
 .auth__submit:hover:not(:disabled) {
-  color: #3b2500;
-  background: linear-gradient(135deg, var(--gold-600), #b97604);
+  color: #1b1510;
+  background: #d4a648;
+  box-shadow: 0 16px 34px -10px rgba(212, 166, 72, 0.85);
 }
 
 /* « Forgot Password? », juste sous le bouton. */
 .auth__forgot {
   display: block;
-  margin-top: 24px;
+  margin-top: 28px;
   text-align: center;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--navy-800);
+  color: #1b1510;
 }
 
 .auth__forgot:hover {
-  color: var(--gold-600);
+  color: #a67c2e;
 }
 
 /* Ligne de bas de carte : « Don’t have an account? Sign Up », « Already have an account? Login ». */
@@ -2390,25 +2392,30 @@ table.data .select {
   justify-content: center;
   gap: 4px 12px;
   font-size: 1rem;
-  color: var(--text-muted);
+  color: #6f665c;
 }
 
 .auth__alt a {
   font-weight: 700;
-  color: var(--navy-800);
+  color: #1b1510;
 }
 
 .auth__alt a:hover {
-  color: var(--gold-600);
+  color: #a67c2e;
 }
 
 @media (max-width: 420px) {
+  .auth {
+    padding: 16px 14px;
+  }
+
   .auth__card {
-    padding: 34px 22px 24px;
+    padding: 42px 22px 30px;
   }
 
   .auth__title {
-    font-size: 1.45rem;
+    font-size: 1.95rem;
+    margin-bottom: 28px;
   }
 }
 
