@@ -306,7 +306,7 @@ create policy "realisations_write_admin"
 insert into public.site_settings (key, value) values
   ('brand_name',    'AD INNOVATION SERVICES PLUS'),
   ('tagline',       'Votre partenaire idéal pour un travail efficace et durable.'),
-  ('about',         'Des démarches administratives aux travaux d'électricité et de froid, de la maintenance informatique et de l'infographie à la cuisine, à la pâtisserie, à la restauration et à la décoration d'événements — AD INNOVATION SERVICES PLUS prend tout en charge pour les particuliers, les commerçants et les entreprises. Une seule équipe, plusieurs métiers, un travail soigné.'),
+  ('about',         'Des démarches administratives aux travaux d''électricité et de froid, de la maintenance informatique et de l''infographie à la cuisine, à la pâtisserie, à la restauration et à la décoration d''événements — AD INNOVATION SERVICES PLUS prend tout en charge pour les particuliers, les commerçants et les entreprises. Une seule équipe, plusieurs métiers, un travail soigné.'),
   ('phone1',        '(509) 4076-8840'),
   ('phone2',        '(509) 3873-3401'),
   ('phone3',        '(509) 4386-2027'),

@@ -200,6 +200,101 @@ export const serviceTranslations = {
       category: 'Travay biwo ak founiti',
     },
   },
+  es: {
+    'aide-demarches-administratives': {
+      title: 'Ayuda en trámites administrativos',
+      description:
+        'Asistencia para visas, preparación y seguimiento de expedientes, información y acompañamiento en sus trámites.',
+      category: 'Administrativo',
+    },
+    electricite: {
+      title: 'Trabajos eléctricos',
+      description:
+        'Instalación eléctrica, renovación y mantenimiento para casas, comercios y oficinas.',
+      category: 'Técnico',
+    },
+    'refrigeration-froid': {
+      title: 'Refrigeración y frío',
+      description:
+        'Instalación, mantenimiento y reparación de congeladores, vitrinas refrigeradas y cuartos fríos.',
+      category: 'Técnico',
+    },
+    cuisine: {
+      title: 'Cocina',
+      description:
+        'Preparación de comidas para particulares, reuniones y pequeñas recepciones, para llevar o en el lugar.',
+      category: 'Restauración',
+    },
+    patisserie: {
+      title: 'Pastelería',
+      description:
+        'Pasteles, repostería y dulces por encargo para cumpleaños, bodas y bautizos.',
+      category: 'Restauración',
+    },
+    'restauration-livraison': {
+      title: 'Restauración y entrega',
+      description: 'Comidas preparadas entregadas en su casa u oficina bajo pedido.',
+      category: 'Restauración',
+    },
+    'service-traiteur': {
+      title: 'Servicio de catering',
+      description:
+        'Servicio completo de catering para sus eventos: menús, logística y atención en el lugar.',
+      category: 'Eventos',
+    },
+    decoration: {
+      title: 'Decoración',
+      description:
+        'Decoración de interiores y eventos: espacios, mesas, ambiente y acabados.',
+      category: 'Eventos',
+    },
+    conception: {
+      title: 'Diseño y planificación',
+      description:
+        'Diseño de proyectos e instalaciones: planos, dibujos técnicos, dimensionamiento y presupuestos detallados.',
+      category: 'Técnico',
+    },
+    'communication-marketing': {
+      title: 'Comunicación y marketing',
+      description:
+        'Estrategia de comunicación, gestión de redes sociales y promoción de su negocio.',
+      category: 'Digital y Comunicación',
+    },
+    'informatique-maintenance': {
+      title: 'Informática (mantenimiento)',
+      description:
+        'Mantenimiento de computadoras, instalación de software, respaldo de datos y soporte técnico.',
+      category: 'Digital y Comunicación',
+    },
+    infographie: {
+      title: 'Diseño gráfico',
+      description:
+        'Diseño de logotipos, volantes, carteles, tarjetas de presentación, banners y material de comunicación.',
+      category: 'Digital y Comunicación',
+    },
+    'realisation-cv': {
+      title: 'Elaboración de CV',
+      description: 'Redacción y diseño de currículums y cartas de presentación modernas, listas para enviar.',
+      category: 'Oficina y Suministros',
+    },
+    'assistance-en-ligne': {
+      title: 'Asistencia en línea',
+      description:
+        'Ayuda remota para trámites en línea, envío de archivos y llenado de formularios.',
+      category: 'Oficina y Suministros',
+    },
+    bureautique: {
+      title: 'Servicios de oficina',
+      description:
+        'Digitación, formato, impresión y encuadernación de documentos administrativos o comerciales.',
+      category: 'Oficina y Suministros',
+    },
+    'vente-fournitures': {
+      title: 'Venta de suministros',
+      description: 'Útiles escolares y de oficina, consumibles de impresión y pequeños equipos.',
+      category: 'Oficina y Suministros',
+    },
+  },
 }
 
 export const categoryTranslations = {
@@ -218,6 +313,14 @@ export const categoryTranslations = {
     'Événementiel': 'Evènman',
     'Digital & Communication': 'Dijital ak Kominikasyon',
     'Bureautique & Fournitures': 'Travay biwo ak founiti',
+  },
+  es: {
+    Administratif: 'Administrativo',
+    Technique: 'Técnico',
+    Restauration: 'Restauración',
+    'Événementiel': 'Eventos',
+    'Digital & Communication': 'Digital y Comunicación',
+    'Bureautique & Fournitures': 'Oficina y Suministros',
   },
 }
 
@@ -245,6 +348,18 @@ export const settingsTranslations = {
     why_efficacite: 'Efikasite — yon sèl ekip pou papye ou yo, enstalasyon ou yo ak travay kreyatif ou yo.',
     why_satisfaction: 'Satisfaksyon — ou dakò anvan nou pase nan lòt etap la.',
     why_prix: 'Pri ki bon — devi klè, san frè kache.',
+  },
+  es: {
+    tagline: 'Tu socio ideal para un trabajo eficiente y duradero.',
+    about:
+      'Desde trámites administrativos hasta trabajos eléctricos y de refrigeración, desde mantenimiento informático y diseño gráfico hasta cocina, pastelería, catering y decoración de eventos — AD INNOVATION SERVICES PLUS se encarga de todo para particulares, comerciantes y empresas. Un solo equipo, varios oficios, un trabajo bien hecho.',
+    address: 'Ouanaminthe, Manquette/Haití',
+    hours: 'Lunes – Sábado: 08:00 – 20:00',
+    savoir_faire: 'Informática · Inteligencia artificial · Redes · Marketing',
+    why_rapidite: 'Rapidez — respondemos y actuamos sin demoras.',
+    why_efficacite: 'Eficiencia — un solo equipo para tus trámites, instalaciones y creaciones.',
+    why_satisfaction: 'Satisfacción — tu aprobación antes de pasar al siguiente paso.',
+    why_prix: 'Precios accesibles — presupuestos claros, sin costos ocultos.',
   },
 }
 

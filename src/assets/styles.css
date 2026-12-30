@@ -1636,15 +1636,10 @@ img {
   gap: 7px;
 }
 
-/* Téléphone : seuls « Sèvis nou yo » et « Kontak » restent côte à côte. */
+/* Téléphone : deux colonnes d'infos, le bloc marque occupe toute la ligne. */
 @media (max-width: 520px) {
   .footer-grid {
-    gap: 26px 18px;
-  }
-
-  .footer-block--brand,
-  .footer-block--social {
-    grid-column: 1 / -1;
+    gap: 24px 16px;
   }
 
   .footer-list a {
@@ -2850,15 +2845,35 @@ table.data .select {
     width: min(280px, calc(100vw - 32px));
   }
 
-  /* Fix footer on mobile */
+  /* Fix footer on mobile : deux colonnes d'infos par ligne */
   .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .footer-block--brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-block h4 {
+    font-size: 0.8rem;
+  }
+
+  .footer-list {
+    font-size: 0.88rem;
+    gap: 8px;
+  }
+
+  .footer-list a {
+    overflow-wrap: anywhere;
   }
 
   .footer-contact-meta {
+    grid-column: auto;
     flex-direction: column;
     align-items: flex-start;
+    gap: 8px;
+    font-size: 0.86rem;
   }
 
   /* Fix CTA band */

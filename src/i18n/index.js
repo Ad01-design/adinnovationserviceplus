@@ -4,7 +4,7 @@ import { LOCALES, messages } from './messages'
 const STORAGE_KEY = 'ao.locale'
 const DEFAULT_LOCALE = 'fr'
 
-const LOCALE_TAGS = { fr: 'fr-FR', en: 'en-GB', ht: 'ht-HT' }
+const LOCALE_TAGS = { fr: 'fr-FR', en: 'en-GB', ht: 'ht-HT', es: 'es-ES' }
 
 /* Le français est la langue principale : on ne suit pas la langue du navigateur.
    Seul un choix explicite mémorisé dans localStorage peut la remplacer. */

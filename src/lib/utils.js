@@ -1,6 +1,6 @@
 import { locale } from '@/i18n'
 
-const LOCALE_TAGS = { fr: 'fr-FR', en: 'en-GB', ht: 'ht-HT' }
+const LOCALE_TAGS = { fr: 'fr-FR', en: 'en-GB', ht: 'ht-HT', es: 'es-ES' }
 
 export function digits(value = '') {
   return String(value).replace(/\D/g, '')
