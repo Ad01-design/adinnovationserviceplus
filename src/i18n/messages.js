@@ -194,7 +194,7 @@ const fr = {
   },
 
   login: {
-    title: 'Espace administration',
+    title: 'Connexion',
     text: 'Gérez les services, les demandes de devis et les messages de {brand}.',
     email: 'Adresse e-mail',
     password: 'Mot de passe',
@@ -211,6 +211,7 @@ const fr = {
 
   signup: {
     title: 'Créer un compte',
+    subtitle: 'Créez votre compte pour nous contacter et suivre vos demandes.',
     fullName: 'Nom complet',
     submit: 'Créer le compte',
     submitting: 'Création en cours…',
@@ -634,7 +635,7 @@ const en = {
   },
 
   login: {
-    title: 'Admin area',
+    title: 'Sign In',
     text: 'Manage the services, quote requests and messages of {brand}.',
     email: 'Email address',
     password: 'Password',
@@ -651,6 +652,7 @@ const en = {
 
   signup: {
     title: 'Create Account',
+    subtitle: 'Create your account to contact us and follow your requests.',
     fullName: 'Full Name',
     submit: 'Sign Up',
     submitting: 'Creating account…',
@@ -1076,7 +1078,7 @@ const ht = {
   },
 
   login: {
-    title: 'Espas administrasyon',
+    title: 'Konekte',
     text: 'Jere sèvis yo, demann devi yo ak mesaj {brand} yo.',
     email: 'Adrès imèl',
     password: 'Modpas',
@@ -1093,6 +1095,7 @@ const ht = {
 
   signup: {
     title: 'Kreye yon kont',
+    subtitle: 'Kreye kont ou pou kontakte nou epi swiv demann ou yo.',
     fullName: 'Non konplè',
     submit: 'Kreye kont lan',
     submitting: 'Ap kreye kont lan…',
@@ -1523,7 +1526,7 @@ const es = {
   },
 
   login: {
-    title: 'Área de administración',
+    title: 'Iniciar sesión',
     text: 'Gestiona los servicios, solicitudes de presupuesto y mensajes de {brand}.',
     email: 'Correo electrónico',
     password: 'Contraseña',
@@ -1540,6 +1543,7 @@ const es = {
 
   signup: {
     title: 'Crear una cuenta',
+    subtitle: 'Crea tu cuenta para contactarnos y seguir tus solicitudes.',
     fullName: 'Nombre completo',
     submit: 'Crear cuenta',
     submitting: 'Creando cuenta…',

@@ -141,10 +141,9 @@ onMounted(() => loadAll())
       <div class="row">
         <input
           v-model="search"
-          class="input"
+          class="input admin-search"
           type="search"
           :placeholder="t('common.search')"
-          style="width: 220px"
         />
         <button class="btn btn--primary btn--sm" type="button" @click="openCreate">
           {{ t('admin.newTeam') }}

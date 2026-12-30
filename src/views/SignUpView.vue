@@ -83,7 +83,7 @@ onMounted(async () => {
       </RouterLink>
 
       <h1 class="auth__title">{{ t('signup.title') }}</h1>
-      <p class="auth__sub">{{ t('login.text', { brand: 'AD INNOVATION SERVICES PLUS' }) }}</p>
+      <p class="auth__sub">{{ t('signup.subtitle') }}</p>
 
       <div v-if="status === 'created' || status === 'confirm'" class="stack" role="status">
         <div
