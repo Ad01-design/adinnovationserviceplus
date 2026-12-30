@@ -56,7 +56,11 @@ async function submit() {
   if (!validate()) return
   sending.value = true
   try {
-    await createMessage({ ...form })
+    await createMessage({
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      message: form.message.trim(),
+    })
     Object.assign(form, { name: '', phone: '', message: '' })
     sent.value = true
     success(t('contact.toastOk'))

@@ -152,7 +152,17 @@ export async function saveSettings(patch) {
 
 export async function createMessage(payload) {
   const client = await sb()
-  return unwrap(await client.from('messages').insert(payload).select().single())
+  // Pas de .select() : la policy SELECT de `messages` est réservée aux admins,
+  // donc RETURNING échouerait pour les visiteurs anonymes et simples utilisateurs.
+  const { error } = await client.from('messages').insert({
+    name: payload.name?.trim(),
+    email: payload.email?.trim() || null,
+    phone: payload.phone?.trim() || null,
+    subject: payload.subject?.trim() || null,
+    message: payload.message?.trim(),
+  })
+  if (error) throw new Error(error.message)
+  return true
 }
 
 export async function listMessages() {

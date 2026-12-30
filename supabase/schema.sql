@@ -457,5 +457,31 @@ create policy "realisations_write_admin"
   on public.realisations for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
+-- ===========================================================================
+--  7. PRIVILÈGES SQL (GRANT)
+--  Nécessaires en plus des policies RLS, sinon Postgres renvoie
+--  « permission denied for table ... ».
+--  Note : public.admins reste volontairement inaccessible via l'API.
+-- ===========================================================================
+grant usage on schema public to anon, authenticated;
+
+-- Lecture publique du catalogue, paramètres, équipe et réalisations
+grant select on table public.services, public.site_settings, public.team, public.realisations
+  to anon, authenticated;
+
+-- Formulaires publics (contact & devis)
+grant insert on table public.messages, public.quotes
+  to anon, authenticated;
+
+-- Administration (les policies RLS vérifient public.is_admin() sur chaque opération)
+grant insert, update, delete on table public.services, public.site_settings, public.team, public.realisations
+  to authenticated;
+grant select, update, delete on table public.messages, public.quotes
+  to authenticated;
+
+-- Profils utilisateurs (les policies RLS limitent au propre profil ou admin)
+grant select, update on table public.profiles
+  to authenticated;
+
 -- Aucune donnée de démonstration : renseignez le catalogue et les paramètres
 -- depuis l'espace d'administration (/admin) ou avec vos propres INSERT.

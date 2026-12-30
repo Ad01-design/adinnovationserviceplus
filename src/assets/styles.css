@@ -2831,6 +2831,7 @@ table.data .select {
 .realisation-card__media {
   position: relative;
   display: block;
+  width: 100%;
   padding: 0;
   border: 0;
   aspect-ratio: 4 / 3;
@@ -3193,6 +3194,16 @@ table.data .select {
 
   .card {
     padding: 18px;
+  }
+
+  .card.realisation-card {
+    padding: 0;
+  }
+
+  .realisation-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .panel__body {
