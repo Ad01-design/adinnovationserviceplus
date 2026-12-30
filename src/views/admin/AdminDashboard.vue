@@ -137,13 +137,13 @@ async function fetchAll() {
       safe(listUsers(), 'users', (msg) => {
         usersLoadError.value = msg
       }),
+      loadAll().catch(() => null),
     ])
     messages.value = messageRows
     quotes.value = quoteRows
     teamCount.value = teamRows.length
     realisationCount.value = realisationRows.length
     users.value = userRows
-    await loadAll()
   } catch (err) {
     loadErrors.value.push(err?.message || String(err))
   } finally {
@@ -170,7 +170,7 @@ onMounted(fetchAll)
       {{ t('admin.loadError', { error: loadErrors.join(' · ') }) }}
     </div>
 
-    <div class="stats">
+    <div class="stats stats--dashboard">
       <RouterLink v-for="stat in stats" :key="stat.label" :to="stat.to" class="stat stat--link">
         <span class="stat__icon" aria-hidden="true">{{ stat.icon }}</span>
         <span class="stat__value">{{ loading ? '…' : stat.value }}</span>

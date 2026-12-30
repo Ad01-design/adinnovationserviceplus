@@ -7,6 +7,7 @@ const services = ref([])
 const loading = ref(false)
 const error = ref('')
 let loaded = false
+let pending = null
 
 /** Services traduits dans la langue courante (affichage public). */
 const displayed = computed(() => services.value.map((service) => localizeService(service, locale.value)))
@@ -26,18 +27,23 @@ export function useServices() {
 
   async function load(force = false) {
     if (loaded && !force) return services.value
+    if (pending && !force) return pending
     loading.value = true
     error.value = ''
-    try {
-      services.value = await api.getServices()
-      loaded = true
-    } catch (err) {
-      error.value = err.message
-      console.error('[services]', err)
-    } finally {
-      loading.value = false
-    }
-    return services.value
+    pending = (async () => {
+      try {
+        services.value = await api.getServices()
+        loaded = true
+      } catch (err) {
+        error.value = err.message
+        console.error('[services]', err)
+      } finally {
+        loading.value = false
+        pending = null
+      }
+      return services.value
+    })()
+    return pending
   }
 
   async function loadAll() {

@@ -146,6 +146,7 @@ onUnmounted(() => {
               :src="slide"
               :alt="`${settings.brand_name} - Photo ${index + 1}`"
               loading="lazy"
+              decoding="async"
             />
           </div>
           <p class="contact-aside__text">{{ t('home.intro') }}</p>

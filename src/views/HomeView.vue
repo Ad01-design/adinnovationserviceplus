@@ -4,16 +4,15 @@ import ServiceCard from '@/components/ServiceCard.vue'
 import ServiceIcon from '@/components/ServiceIcon.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import ContactSection from '@/components/ContactSection.vue'
-import { useServices } from '@/composables/useServices'
 import { useSettings } from '@/composables/useSettings'
 import { useI18n } from '@/i18n'
+import { getTeam } from '@/lib/api'
 import { whatsappLink } from '@/lib/utils'
 import heroBg1 from '@/assets/hero-1.jpg'
 import heroBg2 from '@/assets/hero-2.jpg'
 import heroBg3 from '@/assets/hero-3.jpg'
 import heroBg4 from '@/assets/hero-4.jpg'
 
-const { displayed: services, loading, load } = useServices()
 const { settings, load: loadSettings } = useSettings()
 const { t } = useI18n()
 
@@ -165,11 +164,9 @@ const waLink = computed(() =>
 )
 
 onMounted(async () => {
-  load()
   loadSettings()
   startHeroTimer()
   try {
-    const { getTeam } = await import('@/lib/api')
     team.value = await getTeam()
     activeMember.value = team.value.length
     startTeamAutoplay()
@@ -193,6 +190,9 @@ onBeforeUnmount(() => {
           :key="bg"
           :src="bg"
           alt=""
+          :loading="i === 0 ? 'eager' : 'lazy'"
+          :fetchpriority="i === 0 ? 'high' : 'low'"
+          decoding="async"
           :class="{ 'is-active': i === heroBgIndex }"
         />
       </div>
@@ -257,10 +257,7 @@ onBeforeUnmount(() => {
           :text="t('home.domainsText')"
         />
 
-        <div v-if="loading && !services.length" class="grid grid--3">
-          <div v-for="n in 6" :key="n" class="skeleton" />
-        </div>
-        <div v-else class="grid grid--3 services-grid" :class="{ 'is-collapsed': !servicesExpanded }">
+        <div class="grid grid--3 services-grid" :class="{ 'is-collapsed': !servicesExpanded }">
           <ServiceCard v-for="service in highlights" :key="service.id" :service="service" />
         </div>
 
@@ -331,7 +328,7 @@ onBeforeUnmount(() => {
                   @click="selectMember(i)"
                 >
                   <div v-if="member.photo" class="team-card__photo">
-                    <img :src="member.photo" :alt="member.name" />
+                    <img :src="member.photo" :alt="member.name" loading="lazy" decoding="async" />
                   </div>
                   <div v-else class="team-card__avatar">
                     {{ member.name?.charAt(0).toUpperCase() }}

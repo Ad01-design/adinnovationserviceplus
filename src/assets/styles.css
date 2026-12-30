@@ -2213,6 +2213,11 @@ table.data .select {
     padding: 18px 16px 48px;
   }
 
+  /* Les tuiles de navigation du tableau de bord sont déjà dans le menu latéral. */
+  .stats--dashboard {
+    display: none;
+  }
+
   .admin-columns,
   .admin-columns--equal {
     grid-template-columns: minmax(0, 1fr);

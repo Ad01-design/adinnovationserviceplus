@@ -12,7 +12,7 @@
    - Les appels à Supabase et tout ce qui n'est pas en GET passent sans cache.
    ========================================================================== */
 
-const VERSION = 'ao-v2'
+const VERSION = 'ao-v3'
 const SHELL_CACHE = `${VERSION}-shell`
 const ASSET_CACHE = `${VERSION}-assets`
 const base = new URL(self.registration.scope)
@@ -63,7 +63,7 @@ async function serveNavigation(request) {
   }
 }
 
-async function serveAsset(request) {
+async function serveAsset(event, request) {
   const cache = await caches.open(ASSET_CACHE)
   const cached = await cache.match(request)
 
@@ -77,7 +77,7 @@ async function serveAsset(request) {
   if (cached) {
     // Cache d'abord : affichage immédiat, puis mise à jour en arrière-plan pour
     // la prochaine visite. En « économie de données » on n'anticipe pas.
-    if (!navigator.connection?.saveData) refresh
+    if (!navigator.connection?.saveData) event.waitUntil(refresh)
     return cached
   }
 
@@ -105,7 +105,7 @@ self.addEventListener('fetch', (event) => {
     request.destination === 'image' ||
     request.destination === 'font' ||
     request.destination === 'manifest' ||
-    /\.(?:js|css|png|svg|woff2?)$/.test(target.pathname)
+    /\.(?:js|css|jpe?g|png|webp|svg|woff2?)$/.test(target.pathname)
 
-  if (cacheable) event.respondWith(serveAsset(request))
+  if (cacheable) event.respondWith(serveAsset(event, request))
 })

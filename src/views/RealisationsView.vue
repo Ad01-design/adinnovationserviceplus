@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import ModalDialog from '@/components/ModalDialog.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import { useI18n } from '@/i18n'
+import { getRealisations } from '@/lib/api'
 
 const realisations = ref([])
 const loading = ref(true)
@@ -12,7 +13,6 @@ const { t } = useI18n()
 
 onMounted(async () => {
   try {
-    const { getRealisations } = await import('@/lib/api')
     realisations.value = await getRealisations()
   } catch (err) {
     console.error('[realisations]', err)
@@ -97,7 +97,7 @@ const initial = (item) => item.title?.charAt(0).toUpperCase()
                 :aria-label="t('realisations.zoom')"
                 @click="zoomed = realisation"
               >
-                <img :src="realisation.image" :alt="realisation.title" />
+                <img :src="realisation.image" :alt="realisation.title" loading="lazy" decoding="async" />
                 <span v-if="realisation.category" class="badge badge--gold realisation-card__tag">
                   {{ realisation.category }}
                 </span>
