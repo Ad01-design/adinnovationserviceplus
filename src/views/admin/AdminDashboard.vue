@@ -305,7 +305,7 @@ onMounted(fetchAll)
       </div>
     </div>
 
-    <div class="admin-columns admin-columns--equal">
+    <div class="admin-columns admin-columns--compact">
       <div class="panel">
         <div class="panel__head">
           <h3>{{ t('admin.messageBreakdown') }}</h3>
